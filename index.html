@@ -1,0 +1,50 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>COURTSIDE CHAOS</title><link rel="stylesheet" href="style.css"></head><body><main id="game">
+<header id="hud"><div class="brand">COURTSIDE <b>CHAOS</b></div><div class="timer">남은 시간 <strong id="timer">15</strong></div><section class="gauge"><div><span>선수 집중력 방해</span><b id="gaugeText">0%</b></div><div class="track"><i id="gaugeFill"></i></div><small id="gaugeCaption">아직은 평온하다…</small></section></header>
+<div id="coach">플랜카드를 만들고 작전을 시작해!</div><div id="speech"></div>
+<footer id="playUI"><div class="rhythm"><div class="rhythm-head"><b>RHYTHM</b><strong id="beatGrade">READY</strong><span id="beatLabel">BPM 100</span></div><div class="beatline"><i id="beatMarker"></i><em></em></div><div class="rhythm-hint">움직이는 점이 <b>가운데 노란 구간</b>에 왔을 때 누르기!</div></div><button id="posterBtn">▤ 플랜카드 들어 흔들기 <kbd>SPACE</kbd></button><small>선수가 관중석을 볼 때 흔들어! 골대를 볼 때는 기다려.</small></footer>
+<section id="setup" class="overlay setup-wizard"><div class="modal wizard-modal">
+<div class="wizard-top"><div><div class="eyebrow">COURTSIDE CHAOS · CREATE YOUR PLAYER</div><h1 id="wizardHeading">나만의 선수 만들기</h1><p id="wizardSub">외형을 바꾸면 오른쪽 미리보기에서 바로 확인할 수 있어.</p></div><div class="step-indicator"><span class="step-dot active" data-step="1">1 선수</span><span class="step-dot" data-step="2">2 플랜카드 & 음악</span></div></div>
+<section id="wizardPage1" class="wizard-page active">
+ <div class="avatar-layout">
+  <div class="avatar-controls">
+   <div class="customize-row"><label>유니폼 기본색 <input id="jerseyColor" type="color" value="#3675a5"></label><span id="tapStatus">음악 박자에 맞춰 버튼을 5~8번 눌러줘.</span></div>
+   <div class="avatar-editor">
+ <div class="editor-title">🧍 선수 아바타 커스터마이징 <small>심즈처럼 얼굴 비율과 헤어를 조절해 봐</small></div>
+ <div class="avatar-grid">
+  <label>헤어스타일 <select id="hairStyle"><option value="short">내추럴 숏컷</option><option value="fringe">앞머리 스타일</option><option value="spiky">스파이키</option><option value="curly">곱슬머리</option><option value="buzz">스포츠 컷</option><option value="long">긴 머리</option></select></label>
+  <label>헤어 색상 <input id="hairColor" type="color" value="#25252b"></label>
+  <label>피부 톤 <input id="skinColor" type="color" value="#e8b28d"></label>
+  <label>등번호 <input id="jerseyNumber" type="number" min="0" max="99" step="1" value="23" inputmode="numeric"></label>
+ </div>
+ <div class="slider-grid">
+  <label>얼굴 너비 <input id="faceWidth" type="range" min="80" max="125" value="100"><output id="faceWidthOut">100%</output></label>
+  <label>얼굴 높이 <input id="faceHeight" type="range" min="80" max="125" value="100"><output id="faceHeightOut">100%</output></label>
+  <label>눈 크기 <input id="eyeSize" type="range" min="70" max="150" value="100"><output id="eyeSizeOut">100%</output></label>
+  <label>눈 간격 <input id="eyeSpacing" type="range" min="75" max="140" value="100"><output id="eyeSpacingOut">100%</output></label>
+  <label>코 크기 <input id="noseSize" type="range" min="60" max="150" value="100"><output id="noseSizeOut">100%</output></label>
+  <label>입 크기 <input id="mouthSize" type="range" min="70" max="150" value="100"><output id="mouthSizeOut">100%</output></label>
+ </div>
+ <div class="editor-title uniform-title">🎨 유니폼 직접 디자인 <small>색을 고른 뒤 상의에 그림을 그려 넣어봐</small></div>
+ <canvas id="jerseyDrawing" width="512" height="512"></canvas>
+ <div class="tools uniform-tools"><label>그림 색 <input id="jerseyPenColor" type="color" value="#ffffff"></label><label>굵기 <input id="jerseyPenSize" type="range" min="3" max="42" value="14"></label><button id="clearJersey">디자인 지우기</button><button id="resetAvatar">아바타 초기화</button></div>
+ <small class="note">얼굴 조절은 눈·입·얼굴 형태에 반영돼. 유니폼 그림은 선수 상의 앞면에 텍스처로 적용돼.</small>
+</div>
+  </div>
+  <aside class="avatar-preview-wrap"><div class="preview-label">LIVE PREVIEW <span>실시간 미리보기</span></div><div id="avatarPreview" class="avatar-preview"><div class="preview-caption">선수 외형을 바꿔보세요</div></div><small>헤어 · 얼굴 · 피부색 · 유니폼이 실시간으로 반영돼.</small></aside>
+ </div>
+ <div class="wizard-actions"><span>STEP 1 / 2</span><button id="toPage2" class="primary">다음: 플랜카드와 음악 선택 →</button></div>
+</section>
+<section id="wizardPage2" class="wizard-page">
+ <div class="sign-music-layout">
+  <div class="sign-panel"><div class="editor-title">🪧 나만의 플랜카드 <small>직접 그리거나 응원 문구를 적어봐.</small></div>
+   <canvas id="drawing" width="640" height="320"></canvas>
+
+   <div class="tools"><label>펜 색 <input id="penColor" type="color" value="#713d29"></label><label>굵기 <input id="penSize" type="range" min="2" max="26" value="9"></label><label>플랜카드 배경 <input id="signBgColor" type="color" value="#ffdf85"></label><button id="clearDraw">지우기</button><input id="signWords" maxlength="18" value="집중하지 마!"><button id="writeWords">문구 적용</button></div>
+  </div>
+  <div class="music-panel"><div class="music"><b>🎵 유튜브 음악</b><div class="urlrow"><input id="youtubeUrl" placeholder="YouTube URL 붙여넣기"><button id="loadYoutube">불러오기</button></div><div id="ytWrap"><div id="ytPlaceholder">영상을 불러오면 여기에서 재생할 수 있어.</div><div id="youtubePlayer"></div></div><div class="music-controls"><button id="musicPlay">▶ 재생</button><button id="musicPause">Ⅱ 일시정지</button><span id="musicStatus">영상 미선택</span></div><div class="bpmtools"><label>BPM <input id="bpm" type="number" min="50" max="220" value="100"></label><button id="tapTempo">🎵 음악 박자 탭 (4회 이상)</button><button id="resetTaps">탭 초기화</button><label>시작 보정 <input id="offset" type="number" step=".1" value="0">초</label></div><small class="note">유튜브 음원의 BPM을 자동으로 읽을 수는 없어. 음악에 맞춰 5~8번 탭하면 박자를 추정해.</small></div>
+ </div>
+ <div class="wizard-actions"><button id="backToPage1">← 선수 커스터마이징</button><button id="startBtn" class="primary">게임 시작! 🏀</button></div>
+</section>
+</div></section>
+<section id="result" class="overlay hidden"><div class="modal"><div class="eyebrow">FINAL FREE THROW</div><h2 id="resultTitle">자유투 결과</h2><p id="resultDesc"></p><b id="finalGauge"></b><button id="againBtn" class="primary">다시 도전하기</button></div></section>
+</main><script type="module" src="game.js"></script></body></html>
